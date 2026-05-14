@@ -7,7 +7,6 @@ import (
 )
 
 // TestLoadBanner_ReturnsCorrectCharCount checks that all 95 printable ASCII
-// characters (codes 32–126) are present in the loaded banner map.
 func TestLoadBanner_ReturnsCorrectCharCount(t *testing.T) {
 	banner, err := LoadBanner("standard.txt")
 	if err != nil {
