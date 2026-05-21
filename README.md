@@ -6,7 +6,7 @@ The program reads banner files (`standard`, `shadow`, `thinkertoy`)
 and renders user input as ASCII art in the terminal.
 
 
-## Features
+# Features
 
 - Supports multiple banner styles
 - Handles `\n` newlines
@@ -16,7 +16,7 @@ and renders user input as ASCII art in the terminal.
 - Includes unit tests
 
 
-## Project Structure
+# Project Structure
 
 ```text
 ascii-art/
@@ -32,7 +32,7 @@ ascii-art/
 └── README.md
 ```
 
-## Function Responsibilities
+# Function Responsibilities
 
  Function                Responsibility 
 
@@ -44,55 +44,38 @@ ascii-art/
 | `main()`       |       Controls program flow 
 
 
-## Usage
+# Usage
 
-### Standard banner
+## Standard banner
 
-```bash
 go run . "Hello"
-```
 
-### Shadow banner
-
-```bash
+## Shadow banner
 go run . "Hello" shadow
-```
 
-### Thinkertoy banner
+## Thinkertoy banner
 
-```bash
 go run . "Hello" thinkertoy
-```
 
 
-## Examples
 
-### Input
+# Examples
 
-```bash
+## Input
+
 go run . "Hello\nThere"
-```
 
-### Output
+## Output
 
-```text
  _    _          _   _
 | |  | |        | | | |
 | |__| |   ___  | | | |   ___
 |  __  |  / _ \ | | | |  / _ \
 | |  | | |  __/ | | | | | (_) |
 |_|  |_|  \___| |_| |_|  \___/
-```
 
 
-## Testing
-
-Run all tests:
-
-```bash
-go test -v
-```
 
 ## Author
 
-Gangese Terkula.
+group project
