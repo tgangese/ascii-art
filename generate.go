@@ -30,7 +30,8 @@ func GenerateArt(text string, bannerMap map[rune][]string) string {
         }
         renderLine := RenderLine(word, bannerMap)
         for i := 0; i < 8; i++ {
-            line.WriteString(renderLine[i] + "\n")
+            line.WriteString(renderLine[i])
+			line.WriteByte('\n')
         }
     }
 
