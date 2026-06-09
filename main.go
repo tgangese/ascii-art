@@ -6,36 +6,27 @@ import (
 )
 
 func main() {
-	
-	bannerFile := "standard.txt"
 
-	args := os.Args[1:]
-
-	switch len(args) {
-	case 0:
-		fmt.Fprintln(os.Stderr, "Usage: go run . [STRING] [BANNER]")
-		os.Exit(1)
-	case 1:
-		// Only text provided, use default banner
-	case 2:
-		bannerFile = args[1] + ".txt"
-	default:
-		fmt.Fprintln(os.Stderr, "Usage: go run . [STRING] [BANNER]")
-		os.Exit(1)
+	if len(os.Args) < 2 {
+		fmt.Println("usage: go run . \"text\"")
+		return
 	}
 
-	text := args[0]
+	text := os.Args[1]
 
-	if invalidRune, err := ValidateInput(text); err != nil {
-		fmt.Fprintf(os.Stderr, "error: invalid character %q in input\n", invalidRune)
-		os.Exit(1)
-	}
-
-	banner, err := LoadBanner(bannerFile)
+	_, err := ValidateInput(text)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: could not load banner file %q: %v\n", bannerFile, err)
-		os.Exit(1)
+		fmt.Println(err)
+		return
 	}
-	result := GenerateArt(text, banner)
-	fmt.Print(result)
+
+	banner, err := LoadBanner("standard.txt")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	art := GenerateArt(text, banner)
+
+	fmt.Print(art)
 }
