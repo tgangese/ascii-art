@@ -7,16 +7,19 @@ import (
 
 func main() {
 
-	if len(os.Args) < 3 {
-		fmt.Println("usage: go run . \"text\" banner")
+	if len(os.Args) < 2 {
+		fmt.Println("usage: go run . \"text\" [banner]")
 		return
 	}
 
 	text := os.Args[1]
-	style := os.Args[2]
 
-	_, err := ValidateInput(text)
-	if err != nil {
+	style := "standard"
+	if len(os.Args) == 3 {
+		style = os.Args[2]
+	}
+
+	if _, err := ValidateInput(text); err != nil {
 		fmt.Println(err)
 		return
 	}
@@ -27,7 +30,5 @@ func main() {
 		return
 	}
 
-	art := GenerateArt(text, banner)
-
-	fmt.Print(art)
+	fmt.Print(GenerateArt(text, banner))
 }
